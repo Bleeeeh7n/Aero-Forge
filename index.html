@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AeroForge // Premium Custom PC Builder</title>
+  <!-- Google Fonts: Plus Jakarta Sans for premium feel -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Vanilla CSS Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Glowing background elements for atmosphere -->
+  <div class="glow-orb orb-1"></div>
+  <div class="glow-orb orb-2"></div>
+  <div class="glow-orb orb-3"></div>
+
+  <!-- Navigation / Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        <span>AERO<span class="accent-text">FORGE</span></span>
+      </a>
+      <nav>
+        <a href="#builder" class="nav-link active">Builder</a>
+        <a href="#" id="open-hosting-btn" class="nav-link">How to Host Free</a>
+      </nav>
+      <div class="header-actions">
+        <div class="live-badge">
+          <span class="pulse-dot"></span>
+          <span>Configurator Online</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="hero-section">
+    <div class="hero-content">
+      <span class="hero-tag">GENESIS SERIES</span>
+      <h1>Forge Your Ultimate <br><span class="gradient-text">Gaming & Creator Rig</span></h1>
+      <p>Custom-build your dream desktop computer. Choose matching parts, review bottleneck compatibility, and see performance metrics in real-time. Completely free to customize and export.</p>
+      <div class="hero-buttons">
+        <a href="#builder-anchor" class="btn btn-primary scroll-to-builder">
+          Configure Now
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </a>
+        <button id="learn-hosting-btn" class="btn btn-secondary">Learn Free Hosting</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Configurator -->
+  <div id="builder-anchor"></div>
+  <main class="builder-container" id="builder">
+    <!-- Configuration Column -->
+    <section class="config-panel">
+      <div class="panel-header">
+        <h2>1. Configure Components</h2>
+        <p>Pick components below. Our real-time validation checks for power and socket compatibility.</p>
+      </div>
+
+      <!-- Part Selector Groups -->
+      <div class="selector-groups">
+        
+        <!-- Category: Case -->
+        <div class="category-card" data-category="case">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- Case Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect><line x1="9" y1="22" x2="9" y2="22"></line><line x1="15" y1="22" x2="15" y2="22"></line><circle cx="12" cy="18" r="1"></circle></svg>
+              </span>
+              <div>
+                <h3>PC Chassis (Case)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          
+          <div class="category-options active">
+            <div class="options-grid">
+              <!-- Options loaded dynamically via JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Category: Motherboard -->
+        <div class="category-card" data-category="motherboard">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- Motherboard Icon (Chip structure) -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="6" y1="6" x2="6" y2="6.01"></line><line x1="18" y1="6" x2="18" y2="6.01"></line><line x1="6" y1="18" x2="6" y2="18.01"></line><line x1="18" y1="18" x2="18" y2="18.01"></line></svg>
+              </span>
+              <div>
+                <h3>Motherboard</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: CPU -->
+        <div class="category-card" data-category="cpu">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- CPU Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="9" y="9" width="6" height="6"></rect><line x1="9" y1="1" x2="9" y2="4"></line><line x1="15" y1="1" x2="15" y2="4"></line><line x1="9" y1="20" x2="9" y2="23"></line><line x1="15" y1="20" x2="15" y2="23"></line><line x1="20" y1="9" x2="23" y2="9"></line><line x1="20" y1="15" x2="23" y2="15"></line><line x1="1" y1="9" x2="4" y2="9"></line><line x1="1" y1="15" x2="4" y2="15"></line></svg>
+              </span>
+              <div>
+                <h3>Processor (CPU)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: GPU -->
+        <div class="category-card" data-category="gpu">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- GPU Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"></rect><line x1="2" y1="10" x2="22" y2="10"></line><circle cx="7" cy="14" r="2"></circle><circle cx="17" cy="14" r="2"></circle></svg>
+              </span>
+              <div>
+                <h3>Graphics Card (GPU)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: Cooling -->
+        <div class="category-card" data-category="cooling">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- Cooling Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+              </span>
+              <div>
+                <h3>CPU Cooler</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: RAM -->
+        <div class="category-card" data-category="ram">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- Memory Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="9" width="20" height="6" rx="1"></rect><line x1="6" y1="9" x2="6" y2="11"></line><line x1="10" y1="9" x2="10" y2="11"></line><line x1="14" y1="9" x2="14" y2="11"></line><line x1="18" y1="9" x2="18" y2="11"></line><line x1="6" y1="13" x2="6" y2="15"></line><line x1="10" y1="13" x2="10" y2="15"></line><line x1="14" y1="13" x2="14" y2="15"></line><line x1="18" y1="13" x2="18" y2="15"></line></svg>
+              </span>
+              <div>
+                <h3>Memory (RAM)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: SSD -->
+        <div class="category-card" data-category="storage">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- Storage Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect><line x1="3" y1="9" x2="21" y2="9"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="12" y1="3" x2="12" y2="21"></line></svg>
+              </span>
+              <div>
+                <h3>Storage (NVMe SSD)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+        <!-- Category: Power Supply -->
+        <div class="category-card" data-category="psu">
+          <div class="category-header">
+            <div class="category-title">
+              <span class="category-icon">
+                <!-- PSU Icon -->
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="2" ry="2"></rect><circle cx="9" cy="9" r="2"></circle><circle cx="15" cy="9" r="2"></circle><path d="M9 15h6"></path></svg>
+              </span>
+              <div>
+                <h3>Power Supply (PSU)</h3>
+                <span class="selected-summary">None Selected</span>
+              </div>
+            </div>
+            <button class="expand-btn">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+          </div>
+          <div class="category-options">
+            <div class="options-grid"></div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Visualizer & Live Summary Column -->
+    <section class="summary-panel">
+      <div class="sticky-wrapper">
+        <!-- Live PC Visualizer Glassmorphic Card -->
+        <div class="visualizer-card">
+          <div class="visual-header">
+            <span class="dot-indicator"></span>
+            <h4>Interactive Rig Visual</h4>
+          </div>
+          <div class="rig-display">
+            <!-- Simulated case rendering with light effects -->
+            <img id="rig-image" src="images/case_prism.jpg" alt="AeroForge Custom PC" class="rig-img">
+            <div class="chassis-glow shadow-glow" id="chassis-glow-layer"></div>
+            <!-- Overlay indicators -->
+            <div class="internal-glow" id="internal-glow-layer"></div>
+          </div>
+          <div class="visualizer-footer">
+            <span id="case-light-status">LED Status: Dynamic RGB</span>
+            <div class="theme-controls">
+              <button class="theme-dot rgb active" data-color="rgb" title="Rainbow RGB"></button>
+              <button class="theme-dot neon-blue" data-color="blue" title="Neon Blue"></button>
+              <button class="theme-dot warm-orange" data-color="orange" title="Amber Orange"></button>
+              <button class="theme-dot stealth-dark" data-color="stealth" title="Lights Off"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real-time Metrics Card -->
+        <div class="metrics-card">
+          <div class="metric">
+            <div class="metric-info">
+              <span>Estimated Power Load</span>
+              <span id="power-wattage">0W / --W</span>
+            </div>
+            <div class="progress-bar-container">
+              <div class="progress-bar" id="power-progress" style="width: 0%"></div>
+            </div>
+            <span class="metric-warning" id="power-warning-msg">Select a CPU, GPU and PSU to verify power headroom.</span>
+          </div>
+
+          <!-- Compatibility Checks -->
+          <div class="compatibility-checklist">
+            <h5>Compatibility Status</h5>
+            <ul>
+              <li id="rule-case-gpu">
+                <span class="check-icon status-neutral"></span>
+                <span class="check-text">GPU length vs Case spacing</span>
+              </li>
+              <li id="rule-socket">
+                <span class="check-icon status-neutral"></span>
+                <span class="check-text">CPU socket type compatibility</span>
+              </li>
+              <li id="rule-power">
+                <span class="check-icon status-neutral"></span>
+                <span class="check-text">Power supply wattage headroom</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Performance Benchmarks Graph -->
+          <div class="perf-benchmarks">
+            <h5>Performance Scores</h5>
+            <div class="bench-bars">
+              <div class="bench-bar-group">
+                <span class="bench-label">Gaming (4K/144Hz)</span>
+                <div class="bench-track">
+                  <div class="bench-fill" id="perf-gaming" style="width: 0%"></div>
+                  <span class="bench-value" id="val-gaming">0%</span>
+                </div>
+              </div>
+              <div class="bench-bar-group">
+                <span class="bench-label">Editing / Rendering</span>
+                <div class="bench-track">
+                  <div class="bench-fill" id="perf-editing" style="width: 0%"></div>
+                  <span class="bench-value" id="val-editing">0%</span>
+                </div>
+              </div>
+              <div class="bench-bar-group">
+                <span class="bench-label">AI / Office Productivity</span>
+                <div class="bench-track">
+                  <div class="bench-fill" id="perf-office" style="width: 0%"></div>
+                  <span class="bench-value" id="val-office">0%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary & Checkout -->
+        <div class="build-summary-card">
+          <div class="summary-header">
+            <h4>Build Invoice</h4>
+            <button id="clear-build-btn" class="text-btn">Reset Build</button>
+          </div>
+          <div class="summary-items" id="summary-items-list">
+            <div class="empty-list-message">Choose a case to begin building your custom rig.</div>
+          </div>
+          <div class="price-breakdown">
+            <div class="price-row">
+              <span>Subtotal:</span>
+              <span id="invoice-subtotal">$0.00</span>
+            </div>
+            <div class="price-row">
+              <span>Free Assembly & Delivery:</span>
+              <span class="green-text">FREE</span>
+            </div>
+            <div class="price-row total-row">
+              <span>Total Price:</span>
+              <span id="invoice-total">$0.00</span>
+            </div>
+          </div>
+          <div class="action-buttons">
+            <button id="checkout-btn" class="btn btn-primary btn-block" disabled>
+              Order & Purchase
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+            </button>
+            <button id="export-btn" class="btn btn-secondary btn-block">
+              Export Configuration (JSON)
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Checkout Modal -->
+  <div class="modal" id="checkout-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content">
+      <button class="close-modal-btn" id="close-checkout-btn">&times;</button>
+      <div class="modal-header">
+        <span class="badge">SECURE CHECKOUT</span>
+        <h3>Complete Your Custom Rig Purchase</h3>
+        <p>AeroForge PCs are fully custom assembled, cable managed, benchmarked, and shipped for free in protective crates.</p>
+      </div>
+
+      <div class="checkout-split">
+        <!-- Form Details -->
+        <form class="checkout-form" id="checkout-form" onsubmit="event.preventDefault(); handleFormSubmit();">
+          <div class="form-section">
+            <h4>Contact Info</h4>
+            <div class="input-group">
+              <label for="cust-name">Full Name</label>
+              <input type="text" id="cust-name" required placeholder="John Doe">
+            </div>
+            <div class="input-group">
+              <label for="cust-email">Email Address</label>
+              <input type="email" id="cust-email" required placeholder="johndoe@email.com">
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>Shipping Destination</h4>
+            <div class="input-group">
+              <label for="cust-address">Street Address</label>
+              <input type="text" id="cust-address" required placeholder="123 Silicon Valley Road">
+            </div>
+            <div class="form-row">
+              <div class="input-group">
+                <label for="cust-city">City</label>
+                <input type="text" id="cust-city" required placeholder="San Jose">
+              </div>
+              <div class="input-group">
+                <label for="cust-zip">ZIP / Postal Code</label>
+                <input type="text" id="cust-zip" required placeholder="95101">
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h4>Simulated Payment Method</h4>
+            <div class="payment-selector">
+              <label class="payment-option checked">
+                <input type="radio" name="payment" value="stripe" checked>
+                <span class="pay-label">Stripe / Credit Card (Mock)</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment" value="paypal">
+                <span class="pay-label">PayPal (Mock)</span>
+              </label>
+            </div>
+            <div class="input-group">
+              <label for="card-num">Card Details</label>
+              <input type="text" id="card-num" placeholder="4111 2222 3333 4444" pattern="\d{16}" title="16-digit mock card number">
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block btn-lg" id="submit-purchase-btn">
+            Place Order ($0.00)
+          </button>
+        </form>
+
+        <!-- Summary column -->
+        <div class="checkout-summary">
+          <h4>Order Details</h4>
+          <div class="checkout-summary-list" id="checkout-summary-list">
+            <!-- Dynamically populated -->
+          </div>
+          <div class="checkout-totals">
+            <div class="total-line">
+              <span>Rig Assembly & QC:</span>
+              <span class="green-text">Included</span>
+            </div>
+            <div class="total-line">
+              <span>Insured Shipping:</span>
+              <span class="green-text">FREE</span>
+            </div>
+            <div class="total-line total-price">
+              <span>Total Price:</span>
+              <span id="checkout-total-price">$0.00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Success Confirmation Screen (Modal Content swap or standalone) -->
+  <div class="modal" id="success-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content success-content text-center">
+      <div class="success-icon-container">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+        </svg>
+      </div>
+      <h3>Your custom AeroForge rig is in queue!</h3>
+      <p>Thank you for shopping with us. We have received your simulated order config. A copy of the receipt has been logged. In a real application, this form would capture payment and write configuration details directly into a database or shop order panel.</p>
+      <div class="success-summary-box">
+        <p>Order Reference: <strong id="success-ref">#AF-783618</strong></p>
+        <p>Delivery Target: <strong>3-5 Business Days</strong></p>
+      </div>
+      <button class="btn btn-primary" id="success-close-btn">Build Another PC</button>
+    </div>
+  </div>
+
+  <!-- Free Hosting Walkthrough Modal -->
+  <div class="modal" id="hosting-modal">
+    <div class="modal-overlay"></div>
+    <div class="modal-content hosting-content">
+      <button class="close-modal-btn" id="close-hosting-btn">&times;</button>
+      <div class="modal-header">
+        <span class="badge">FREE DEPLOYMENT GUIDE</span>
+        <h3>How to Publish This Website Online For Free</h3>
+        <p>You can turn this customizer codebase into a live public website in under 5 minutes without spending a dime. Here is how.</p>
+      </div>
+
+      <div class="hosting-steps">
+        <div class="hosting-tabs">
+          <button class="host-tab-btn active" data-target="github-pages">GitHub Pages</button>
+          <button class="host-tab-btn" data-target="netlify">Netlify Drop</button>
+          <button class="host-tab-btn" data-target="vercel">Vercel CLI</button>
+        </div>
+
+        <div class="host-tab-content active" id="github-pages">
+          <p>GitHub Pages allows you to host static websites directly from a GitHub repository for free.</p>
+          <ol>
+            <li>Create a free account on <a href="https://github.com" target="_blank">github.com</a>.</li>
+            <li>Create a new repository named <code>my-pc-customizer</code>. Leave it public.</li>
+            <li>Initialize Git and push your code files (index.html, style.css, app.js, images/) to the repo:
+              <pre><code>git init
+git add .
+git commit -m "Initial commit"
+git branch -M main
+git remote add origin https://github.com/YOUR_USERNAME/my-pc-customizer.git
+git push -u origin main</code></pre>
+            </li>
+            <li>Go to your GitHub Repository -> <strong>Settings</strong> -> <strong>Pages</strong>.</li>
+            <li>Under "Build and deployment", select **Deploy from a branch**. Choose the <code>main</code> branch and folder <code>/ (root)</code>, then click **Save**.</li>
+            <li>Within 1-2 minutes, your site will be live at: <br><code>https://YOUR_USERNAME.github.io/my-pc-customizer/</code></li>
+          </ol>
+        </div>
+
+        <div class="host-tab-content" id="netlify">
+          <p>Netlify Drop is the absolute simplest way to deploy static sites without touch of command line.</p>
+          <ol>
+            <li>Go to <a href="https://app.netlify.com/drop" target="_blank">app.netlify.com/drop</a> in your web browser.</li>
+            <li>Drag and drop the entire <code>pc-customizer</code> folder (the folder containing <code>index.html</code>) directly into the box on the website.</li>
+            <li>Netlify will instantly upload your files and generate a public URL.</li>
+            <li>You can log in to Netlify to customize the domain name (e.g., <code>my-custom-pc.netlify.app</code>) or link a custom domain.</li>
+          </ol>
+        </div>
+
+        <div class="host-tab-content" id="vercel">
+          <p>Vercel is a cutting-edge cloud platform. It offers instant zero-config deployments directly from Git or CLI.</p>
+          <ol>
+            <li>Go to <a href="https://vercel.com" target="_blank">vercel.com</a> and sign up for a free Hobby plan.</li>
+            <li>Connect your GitHub account.</li>
+            <li>Click <strong>Add New</strong> -> <strong>Project</strong>.</li>
+            <li>Import your <code>my-pc-customizer</code> repository.</li>
+            <li>Click <strong>Deploy</strong>. Vercel automatically detects static HTML/CSS files and hosts them worldwide on their edge network.</li>
+            <li>Your site is instantly accessible via a custom <code>.vercel.app</code> address.</li>
+          </ol>
+        </div>
+      </div>
+      
+      <div class="hosting-footer">
+        <p><strong>Need live database features?</strong> If you want to store orders, you can connect your checkout form to a free backend service like <a href="https://formspree.io" target="_blank">Formspree</a>, <a href="https://www.emailjs.com" target="_blank">EmailJS</a>, or use a free serverless database like <a href="https://supabase.com" target="_blank">Supabase</a>.</p>
+        <button class="btn btn-secondary btn-block" id="hosting-ok-btn">Got it, Let's Build</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <p>&copy; 2026 AeroForge Custom PCs. All rights reserved. Created for educational demo purposes.</p>
+      <p class="footer-links">
+        <span class="green-text">⚡ Blazing Fast Static Web App</span>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Vanilla JS Script -->
+  <script src="app.js"></script>
+</body>
+</html>
